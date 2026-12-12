@@ -1,0 +1,17 @@
+{
+  "adapter": "storybook",
+  "pages": [
+    {
+      "html": "rendered/index.html",
+      "clicks": [
+        {
+          "id": "btn",
+          "expect": "src/Button.tsx:2"
+        }
+      ]
+    }
+  ],
+  "project": {
+    ".storybook/main.ts": "export default { stories: ['../src/**/*.stories.tsx'] };\n"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "storybook",
+  "name": "Storybook",
+  "version": "1.0.0",
+  "tier": 2,
+  "auxiliary": true,
+  "description": "Storybook as a component canvas (alongside the app's own adapter).",
+  "detect": {
+    "files": [
+      ".storybook/main.{ts,js,mjs,cjs}"
+    ],
+    "deps": [
+      "storybook"
+    ],
+    "weights": {
+      "file": 0.5,
+      "dep": 0.4
+    }
+  },
+  "devServer": {
+    "command": "npm run storybook",
+    "url": "http://localhost:6006",
+    "timeoutSec": 180
+  },
+  "mapping": [
+    {
+      "kind": "devtools",
+      "hook": "react-owner"
+    },
+    {
+      "kind": "devtools",
+      "hook": "vue-file"
+    },
+    {
+      "kind": "devtools",
+      "hook": "svelte-meta"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "**/*.stories.{tsx,jsx,ts,js,svelte,vue}"
+    ],
+    "exclude": [
+      "node_modules/**"
+    ],
+    "kind": "story"
+  },
+  "styling": [
+    {
+      "glob": "*.module.{css,scss}",
+      "kind": "css-modules"
+    },
+    {
+      "glob": "*.{tsx,jsx}",
+      "kind": "tailwind"
+    }
+  ],
+  "stripCheck": {
+    "build": [
+      "npm run build-storybook"
+    ],
+    "outputGlobs": [
+      "storybook-static/**/*.{js,html}"
+    ]
+  },
+  "editRulesFile": "skills/storybook-design/SKILL.md"
+}
