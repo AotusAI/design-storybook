@@ -12,6 +12,15 @@
     }
   ],
   "project": {
-    ".storybook/main.ts": "export default { stories: ['../src/**/*.stories.tsx'] };\n"
+    ".storybook/main.ts": "export default { stories: ['../src/**/*.stories.tsx'] };\n",
+    "package.json": "{\n  \"name\": \"fixture\",\n  \"private\": true,\n  \"dependencies\": {\n    \"react\": \"19.2.0\"\n  },\n  \"devDependencies\": {\n    \"storybook\": \"9.1.0\",\n    \"@storybook/react-vite\": \"9.1.0\",\n    \"vite\": \"7.1.0\"\n  }\n}\n",
+    "src/Button.stories.tsx": "import { Button } from './Button';\nexport default { component: Button };\n",
+    "src/Button.tsx": "export function Button() {\n  return <button>Primary action</button>;\n}\n"
+  },
+  "production": {
+    "storybook-static/index.html": "<!doctype html><div id=\"storybook-root\"></div>\n"
+  },
+  "rendered": {
+    "index.html": "<div id=\"storybook-root\"><button id=\"btn\">Primary action</button></div>\n"
   }
 }
